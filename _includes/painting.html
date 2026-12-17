@@ -1,0 +1,10 @@
+<figure class="post-image post-image--fullsize post-painting">
+  <a href="{{ include.src | prepend: '/assets/images/' | image_webp_path | relative_url | escape }}">
+    {% include image.html src=include.src alt=include.alt width=include.width height=include.height fullsize=true %}
+  </a>
+  <figcaption>
+    {% if include.caption_url %}<a href="{{ include.caption_url | escape }}">{% endif %}{{ include.title | escape }}{% if include.caption_url %}</a>{% endif %}
+    {% if include.title and include.author %}<span class="bullet-divider">·</span>{% endif %}
+    {{ include.author | escape }}
+  </figcaption>
+</figure>

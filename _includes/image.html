@@ -1,1 +1,8 @@
-<img src="{{ include.src | prepend: "/assets/images/" | image_webp_path | relative_url | escape }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width | escape }}"{% endif %}{% if include.height %} height="{{ include.height | escape }}"{% endif %} loading="lazy" decoding="async" style="display: block; width: {% if include contains 'size' %}{{ include.size | escape }}{% else %}300{% endif %}px; height: auto;" />
+{%- if include.caption %}
+<figure class="post-image{% if include.fullsize == true %} post-image--fullsize{% endif %}">
+{% endif -%}
+<img src="{{ include.src | prepend: "/assets/images/" | image_webp_path | relative_url | escape }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width | escape }}"{% endif %}{% if include.height %} height="{{ include.height | escape }}"{% endif %} loading="lazy" decoding="async" style="display: block; width: {% if include.fullsize == true %}100%{% elsif include contains 'size' %}{{ include.size | escape }}px{% else %}300px{% endif %}; height: auto;" />
+{%- if include.caption %}
+  <figcaption>{% if include.caption_url %}<a href="{{ include.caption_url | escape }}">{% endif %}{{ include.caption | escape }}{% if include.caption_url %}</a>{% endif %}</figcaption>
+</figure>
+{% endif -%}

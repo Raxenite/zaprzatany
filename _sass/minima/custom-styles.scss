@@ -261,6 +261,11 @@ strong, b {
     filter: grayscale(100%) contrast(1.1);
   }
 
+  .post-painting img {
+    border: 0;
+    filter: none;
+  }
+
   .youtube-embed {
     position: relative;
     width: 100%;
@@ -514,6 +519,31 @@ strong, b {
 
 html[data-privacy-pending] #privacy-panel[hidden] {
   display: flex !important;
+}
+
+.post-image {
+  margin: 0 0 1rem;
+  width: fit-content;
+  max-width: 100%;
+
+  &.post-image--fullsize {
+    width: 100%;
+  }
+
+  figcaption {
+    padding: 0.25rem 0.5rem;
+    background: var(--color-background);
+    border: var(--border-width) solid var(--color-border-panel);
+    font: 0.8rem/1.4 var(--font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  &.post-painting figcaption {
+    padding: 0.75rem;
+    border-top: 0;
+    font-family: var(--font-mono);
+    text-align: center;
+  }
 }
 
 .privacy-panel {
