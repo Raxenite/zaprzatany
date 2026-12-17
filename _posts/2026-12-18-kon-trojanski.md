@@ -7,7 +7,7 @@ categories:
     - Bastardization
 ---
 
-{% include painting.html src="nnnz_by_matnewmoon.webp" alt="Abstrakcyjna kompozycja z brązowych i pomarańczowych kształtów na ciemnym tle." width="1920" height="1344" title="Nnnz" author="MatNewmoon" caption_url="https://www.deviantart.com/matnewmoon/art/Nnnz-1422070024" %}
+{% include painting.html src="nnnz_by_matnewmoon.webp" alt="Abstrakcyjna kompozycja z brązowych i pomarańczowych kształtów na ciemnym tle." width="1920" height="1344" title="Nnnz" author="MatNewmoon" caption_url="https://www.deviantart.com/matnewmoon/art/Nnnz-1422070024" license="CC BY-NC-ND 3.0" license_url="https://creativecommons.org/licenses/by-nc-nd/3.0/" %}
 
 Nie ma czasu na wyjaśnienia.
 

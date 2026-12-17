@@ -6,5 +6,9 @@
     {% if include.caption_url %}<a href="{{ include.caption_url | escape }}">{% endif %}{{ include.title | escape }}{% if include.caption_url %}</a>{% endif %}
     {% if include.title and include.author %}<span class="bullet-divider">·</span>{% endif %}
     {{ include.author | escape }}
+    {% if include.license %}
+      {% if include.title or include.author %}<br>{% endif %}
+      {% if include.license_url %}<a href="{{ include.license_url | escape }}">{% endif %}{{ include.license | escape }}{% if include.license_url %}</a>{% endif %}
+    {% endif %}
   </figcaption>
 </figure>
