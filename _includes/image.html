@@ -3,7 +3,10 @@
 {%- assign image_src = image.src | default: image_url -%}
 {%- assign image_width = include.width | default: image.width -%}
 {%- assign image_height = include.height | default: image.height -%}
-{%- assign display_width = include.size | default: 300 -%}
+{%- assign display_width = 300 -%}
+{%- if include contains "size" -%}
+  {%- assign display_width = include.size -%}
+{%- endif -%}
 {%- if image.variants.size > 1 -%}
   {%- capture image_srcset -%}
     {%- for variant in image.variants -%}
