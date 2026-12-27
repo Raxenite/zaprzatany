@@ -1,14 +1,18 @@
 """Generate original-size and responsive WebP files for Jekyll."""
 
+import base64
+from io import BytesIO
 import json
 from pathlib import Path
 import sys
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 CONVERTIBLE = {".png", ".jpg", ".jpeg"}
 IMAGE_SUFFIXES = CONVERTIBLE | {".webp"}
-RESPONSIVE_WIDTHS = (320, 640, 960, 1440)
+RESPONSIVE_WIDTHS = (320, 640, 960, 1600)
+RESPONSIVE_QUALITY = 96
+PLACEHOLDER_SIZE = 32
 
 
 def convert_images(directory, destination):
@@ -42,6 +46,18 @@ def convert_images(directory, destination):
                 method=6,
             )
     print(f"Converted {len(sources)} PNG/JPEG images to WebP.")
+
+
+def placeholder_data_url(image):
+    preview = ImageOps.exif_transpose(image)
+    has_alpha = "A" in preview.getbands() or "transparency" in preview.info
+    preview = preview.convert("RGBA" if has_alpha else "RGB")
+    preview.thumbnail((PLACEHOLDER_SIZE, PLACEHOLDER_SIZE), Image.Resampling.LANCZOS)
+    preview = preview.filter(ImageFilter.GaussianBlur(1))
+    with BytesIO() as data:
+        preview.save(data, "WEBP", quality=45)
+        encoded = base64.b64encode(data.getvalue()).decode("ascii")
+    return f"data:image/webp;base64,{encoded}"
 
 
 def responsive_images(directory, destination=None):
@@ -83,7 +99,7 @@ def responsive_images(directory, destination=None):
                     target.parent.mkdir(parents=True, exist_ok=True)
                     variant_height = max(1, round(height * variant_width / width))
                     resized = image.resize((variant_width, variant_height), Image.Resampling.LANCZOS)
-                    resized.save(target, "WEBP", quality=82, method=6,
+                    resized.save(target, "WEBP", quality=RESPONSIVE_QUALITY, method=6,
                                  icc_profile=image.info.get("icc_profile"))
                     generated += 1
 
@@ -96,6 +112,8 @@ def responsive_images(directory, destination=None):
                 "variants": variants,
                 "src": min(variants, key=lambda variant: abs(variant["width"] - 640))["url"],
             }
+            if destination is None and len(variants) > 1:
+                manifest[original_url]["placeholder"] = placeholder_data_url(image)
 
     if destination is not None:
         print(f"Generated {generated} responsive WebP files.")

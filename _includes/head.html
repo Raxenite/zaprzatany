@@ -4,6 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="turbo-cache-control" content="no-preview">
   <script data-turbo-eval="false">{% include privacy-initial-state.js %}</script>
+  <script data-turbo-eval="false">{% include image-preview.js %}</script>
   
   {%- if page.collection == 'posts' -%}
     {%- include post-seo.html -%}
@@ -17,7 +18,7 @@
   {%- if page.url == '/' -%}
     {%- assign fonts = 'sans-variable-normal,mono-400-normal' | split: ',' -%}
   {%- else -%}
-    {%- assign fonts = 'sans-variable-normal,mono-400-normal,serif-variable-normal,serif-400-italic' | split: ',' -%}
+    {%- assign fonts = 'sans-variable-normal,mono-400-normal,serif-variable-normal' | split: ',' -%}
   {%- endif -%}
   {%- for variant in fonts -%}
     {%- assign font_path = '/assets/fonts/ibm-plex/ibm-plex-' | append: variant | append: '.woff2' -%}

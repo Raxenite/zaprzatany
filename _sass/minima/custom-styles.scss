@@ -232,6 +232,7 @@ strong, b {
 
   > p,
   > img,
+  > .image-preview,
   > .youtube-embed,
   > blockquote,
   > pre,
@@ -539,11 +540,51 @@ html[data-privacy-pending] #privacy-panel[hidden] {
   }
 
   &.post-painting figcaption {
+    margin-top: 4px;
     padding: 0.75rem;
-    border-top: 0;
     font-family: var(--font-mono);
     text-align: center;
   }
+}
+
+.image-preview {
+  display: block;
+  position: relative;
+  max-width: 100%;
+}
+
+.image-previews-enabled .image-preview {
+  > img {
+    position: relative;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--image-preview) center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  &:not([data-image-state]) > img,
+  &[data-image-state]::before {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before,
+    > img {
+      transition: opacity 180ms ease-out;
+    }
+  }
+}
+
+.post-content .image-preview::before {
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.post-content .post-painting .image-preview::before {
+  filter: none;
 }
 
 .privacy-panel {

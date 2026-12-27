@@ -14,11 +14,15 @@
 {%- if include.caption %}
 <figure class="post-image{% if include.fullsize == true %} post-image--fullsize{% endif %}">
 {% endif -%}
+{% if image.placeholder -%}
+<span class="image-preview" style="--image-preview: url('{{ image.placeholder | escape }}'); width: {% if include.fullsize == true %}100%{% else %}{{ display_width | escape }}px{% endif %};">
+{% endif -%}
 <img src="{{ image_src | relative_url | escape }}"{% if image.variants.size > 1 %}
   srcset="{{ image_srcset | escape }}"
   sizes="auto, {% if include.fullsize == true %}(max-width: 800px) calc(100vw - 36px), 800px{% else %}{{ display_width | escape }}px{% endif %}"{% endif %}
   alt="{{ include.alt | escape }}"{% if image_width %} width="{{ image_width | escape }}"{% endif %}{% if image_height %} height="{{ image_height | escape }}"{% endif %}
-  loading="lazy" decoding="async" style="display: block; width: {% if include.fullsize == true %}100%{% else %}{{ display_width | escape }}px{% endif %}; height: auto;" />
+  loading="lazy" decoding="async" style="display: block; width: {% if image.placeholder or include.fullsize == true %}100%{% else %}{{ display_width | escape }}px{% endif %}; height: auto;" />
+{%- if image.placeholder %}</span>{% endif -%}
 {%- if include.caption %}
   <figcaption>{% if include.caption_url %}<a href="{{ include.caption_url | escape }}">{% endif %}{{ include.caption | escape }}{% if include.caption_url %}</a>{% endif %}</figcaption>
 </figure>
