@@ -1,7 +1,24 @@
+{%- assign image_url = include.src | prepend: "/assets/images/" | image_webp_path -%}
+{%- assign image = site.data.responsive_images[image_url] -%}
+{%- assign image_src = image.src | default: image_url -%}
+{%- assign image_width = include.width | default: image.width -%}
+{%- assign image_height = include.height | default: image.height -%}
+{%- assign display_width = include.size | default: 300 -%}
+{%- if image.variants.size > 1 -%}
+  {%- capture image_srcset -%}
+    {%- for variant in image.variants -%}
+      {{ variant.url | relative_url | uri_escape }} {{ variant.width }}w{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
 {%- if include.caption %}
 <figure class="post-image{% if include.fullsize == true %} post-image--fullsize{% endif %}">
 {% endif -%}
-<img src="{{ include.src | prepend: "/assets/images/" | image_webp_path | relative_url | escape }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width | escape }}"{% endif %}{% if include.height %} height="{{ include.height | escape }}"{% endif %} loading="lazy" decoding="async" style="display: block; width: {% if include.fullsize == true %}100%{% elsif include contains 'size' %}{{ include.size | escape }}px{% else %}300px{% endif %}; height: auto;" />
+<img src="{{ image_src | relative_url | escape }}"{% if image.variants.size > 1 %}
+  srcset="{{ image_srcset | escape }}"
+  sizes="auto, {% if include.fullsize == true %}(max-width: 800px) calc(100vw - 36px), 800px{% else %}{{ display_width | escape }}px{% endif %}"{% endif %}
+  alt="{{ include.alt | escape }}"{% if image_width %} width="{{ image_width | escape }}"{% endif %}{% if image_height %} height="{{ image_height | escape }}"{% endif %}
+  loading="lazy" decoding="async" style="display: block; width: {% if include.fullsize == true %}100%{% else %}{{ display_width | escape }}px{% endif %}; height: auto;" />
 {%- if include.caption %}
   <figcaption>{% if include.caption_url %}<a href="{{ include.caption_url | escape }}">{% endif %}{{ include.caption | escape }}{% if include.caption_url %}</a>{% endif %}</figcaption>
 </figure>
